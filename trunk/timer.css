@@ -1,0 +1,32 @@
+/* Affects the overall look of the timer box */
+.timer{
+    width: 200px;
+    height: 100px;
+    text-align: center;
+    background-color: greenyellow;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    aligns items: center;
+    border: 10px solid orange;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Affects the text that reads "TIME LEFT" on the timer */
+.time-left{
+    font-size: 30px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight:bold;
+    margin:0;
+}
+
+/* Affects the time displayed on the timer
+   Initialized at 01:00 which stands for 1 minute
+   Format: MM:SS ;  M stands for minutes ;  S stands for seconds */
+.countdown{
+    font-size: 40px;
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    margin: 0;
+    line-height:1;
+}
