@@ -10,6 +10,7 @@ body {
     font-size: 1rem;
 }
 
+/* --------------GAME WRAPPER-------------- */
 #game-wrapper {
     position: relative;
     width: 100%;
@@ -17,6 +18,7 @@ body {
     text-align: center;
 }
 
+/* --------------GAME HUD (Friend's UI)-------------- */
 #game-hud {
     display: flex;
     justify-content: space-around;
@@ -27,6 +29,7 @@ body {
     margin-botoom : 50px;
 }
 
+/* --------------GAME TITLE-------------- */
 .game-title {
     display: flex;
     align-items: center;
@@ -38,6 +41,7 @@ body {
     font-size: 3.5rem;
 }
 
+/* --------------BUTTON LAYOUT-------------- */
 .button-group {
     display: flex;
     justify-content: center;
@@ -45,6 +49,7 @@ body {
     margin-top: 40px;
 }
 
+/* --------------MENU BUTTON STYLING-------------- */
 .menu-button {
     font-family: Verdana;
     font-size: 1.2rem;
@@ -63,6 +68,7 @@ body {
     color: #800000;
 }
 
+/* --------------RULES OVERLAY (w/ background blur)----------- */
 #rules-overlay {
     position: fixed;
     top: 0;
@@ -78,6 +84,7 @@ body {
     z-index: 100;
 }
 
+/* --pop-up content-- */
 .rules-content {
     background: #ffffff;
     padding: 40px;
@@ -89,6 +96,7 @@ body {
     border: 4px solid darkgoldenrod;
 }
 
+/* --------------TYPOGRAPHY FOR DESIGNER--------------*/
 .rules-content h2 {
     margin-top: 0;
     color: #800000;
@@ -102,6 +110,7 @@ body {
     font-size: 1.1rem;
 }
 
+/* --------------DIFFICULTY LAYER-------------- */
 #difficulty-layer {
     display: flex;
     flex-direction: column;
@@ -109,6 +118,7 @@ body {
     justify-content: center;
 }
 
+/* Ensure buttons stand out against the maroon */
 .diff-btn {
     background-color: darkgoldenrod;
     color: #800000;
@@ -119,6 +129,7 @@ body {
     transform: scale(1.1);
 }
 
+/* --------------GAME OVER SCREEN-------------- */
 #game-over-screen {
     display: flex;
     flex-direction: column;
@@ -132,6 +143,7 @@ body {
     margin-bottom: 10px;
 }
 
+/* --------------HUD POSITIONING-------------- */
 #game-hud {
     display: flex;
     justify-content: space-around;
@@ -140,21 +152,25 @@ body {
     padding-top: 20px;
 }
 
+/* --------------DIFFICULTY LAYER-------------- */
 #difficulty-layer {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
+/* Ensure the game area is centered when visible */
 #game-area {
     width: 100%;
     height: 100%;
 }
 
+/*-------HIDDEN STATE----------*/
 .hidden {
     display: none !important;
 }
 
+/* --------------HOVER EFFECTS-------------- */
 #play-button:hover {
     background-color: #b8860b;
     border-color: #b8860b;

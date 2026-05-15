@@ -1,0 +1,330 @@
+\documentclass[12pt, letterpaper]{article}
+
+% Packages 
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{fontenc}
+\usepackage{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+% Colors 
+\definecolor{accent}{RGB}{45, 85, 160}
+
+% Hyperref 
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent,
+    pdftitle={Whack-A-Prof Requirements Document},
+    pdfauthor={Forbes, Butlitskaia, Francis, Jabir, Wei}
+}
+
+% Header / Foote
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small Whack-A-Prof \textbar{} Requirements Document}
+\lhead{\small CISC 3140 -- Spring 2026}
+\cfoot{\thepage}
+
+% Section Formatting
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1em}{0.3em}
+
+% List Formatting
+\setlist[itemize]{noitemsep, topsep=2pt, leftmargin=1.5em}
+
+% ============================================================
+\begin{document}
+
+% Title Block
+\begin{center}
+    {\Huge\bfseries WHACK-A-PROF}\\[0.4em]
+    {\large Requirements Document}\\[0.6em]
+    \rule{\linewidth}{0.4pt}\\[0.4em]
+    {\small Date Updated: 2026/03/09 \quad\textbar\quad Version: 1.0}\\[0.2em]
+    {\small Prepared by: Darious Forbes, Mariia Butlitskaia, Zachery Francis, Naseem Jabir, Collin Wei}\\[0.2em]
+    {\small CISC 3140: Design and Implementation of Large-Scale Applications \quad\textbar\quad Spring 2026}
+\end{center}
+
+\vspace{1em}
+
+% Table of Contents
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Context}
+
+\subsection{CTX1: Description}
+Whack-a-Prof is a browser-based arcade game in the spirit of the classic Whack-a-Mole, reimagined for a university setting. Players furiously hammer professors and staff who pop up from holes on a gameboard within a time limit. Characters include a rotating cast of faculty archetypes (Tenured Professor, Adjunct, Department Chair, Teaching Assistant, Registrar Staff, Campus Security), each with unique point values, animations, and cheeky sound effects. The goal is to rack up the highest score before time expires - all in good fun\@.
+
+\subsection{CTX2: Scope}
+\textbf{CTX2.1:} Whack-a-Prof is scoped to a single-player, browser-based arcade experience with no server-side persistence.
+
+The following are explicitly \textbf{out of scope} for the current version:
+\begin{itemize}
+    \item \textbf{CTX2.2.1:} Multiplayer or head-to-head modes
+    \item \textbf{CTX2.2.2:} User accounts, login, or persistent profiles
+    \item \textbf{CTX2.2.3:} A global leaderboard backed by a server
+    \item \textbf{CTX2.2.4:} Real-money purchases or in-app currency
+    \item \textbf{CTX2.2.5:} Mobile native app (browser-only for this version)
+    \item \textbf{CTX2.2.6:} Custom character creation or skin unlocks
+\end{itemize}
+
+\subsection{CTX3: User Classes}
+\textbf{CTX3.1:} \textit{Player.} Any individual who loads the game in a browser and begins a round. No account or identity is required. The Player is the sole user class.
+
+\subsection{CTX4: Operating Environment}
+\begin{itemize}
+    \item \textbf{CTX4.1:} The game runs in any modern desktop or mobile web browser. No installation is required.
+    \item \textbf{CTX4.2:} The game is fully playable offline after initial asset load. No internet connection is required during gameplay.
+    \item \textbf{CTX4.3:} Audio effects and visual animations require a device capable of rendering HTML5 Canvas and the Web Audio API\@.
+\end{itemize}
+
+\subsection{CTX5: Assumptions and Dependencies}
+\begin{itemize}
+    \item \textbf{CTX5.1:} Players are assumed to be acting in good faith within an entertainment context.
+    \item \textbf{CTX5.2:} The game is intended as lighthearted satire. No real individuals are depicted or named.
+    \item \textbf{CTX5.3:} Character artwork and sound assets are original or appropriately licensed.
+\end{itemize}
+
+% ============================================================
+\section{Functional Requirements}
+
+\subsection{FR1: Game Initialization}
+\begin{itemize}
+    \item \textbf{FR1.1:} The system shall display a Start Screen with the game title, high score, difficulty selector, and a Start button.
+    \item \textbf{FR1.2:} The system shall allow the Player to select a difficulty level (Easy, Normal, Hard) before starting a round.
+    \item \textbf{FR1.3:} The system shall display a brief character roster preview on the Start Screen, identifying the professor and staff types and their point values.
+    \item \textbf{FR1.4:} The system shall begin a countdown sequence (3\mbox{-}2\mbox{-}1\mbox{-}GO!) before the first character appears.
+\end{itemize}
+
+\subsection{FR2: Gameboard}
+\begin{itemize}
+    \item \textbf{FR2.1:} The gameboard shall display a grid of holes (minimum 9, arranged in a 3$\times$3 layout) from which characters emerge.
+    \item \textbf{FR2.2:} The system shall randomly select which hole a character pops up from, with no two characters occupying the same hole simultaneously.
+    \item \textbf{FR2.3:} The system shall display a visible timer counting down from the round duration (default: 60 seconds).
+    \item \textbf{FR2.4:} The system shall display the Player's current score prominently during play.
+
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.8\textwidth]{imgs/Mariia's1.png}
+        \caption{Gameboard mockup | score display (1)}
+        \label{fig:mariia1}
+    \end{figure}
+
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.8\textwidth]{imgs/Mariia's2.png}
+        \caption{Gameboard mockup | score display (2)}
+        \label{fig:mariia2}
+    \end{figure}
+    
+    \item \textbf{FR2.5:} The gameboard shall be divided into three horizontal panels:
+        \begin{itemize}
+            \item A left sidebar (\textasciitilde480px wide) containing the Game Rules display
+            \item A center play area (\textasciitilde560px wide) containing the grid and HUD
+            \item A right sidebar (\textasciitilde480px wide) for additional UI elements
+        \end{itemize}
+    \item \textbf{FR2.6:} The center play area shall contain a HUD strip at the top displaying the timer and score fields stacked vertically, with a ``Start/End Game'' button aligned to the right.
+    \item \textbf{FR2.7:} The grid of holes shall be arranged in a 3$\times$3 layout within the lower portion of the center play area, with holes evenly spaced and large enough to accommodate character sprites.
+    \item \textbf{FR2.8:} The left sidebar shall display a Game Rules panel (\textasciitilde300px tall) in the upper section, positioned below a small fixed-height top bar.
+    \item \textbf{FR2.9:} The gameboard shall have a fixed total width of 1520px, with a minimum height of 860px.
+    \item \textbf{FR2.10:} Characters shall emerge from the bottom of their respective holes, partially visible above the hole opening.
+    \item \textbf{FR2.11:} The right sidebar shall reserve vertical zones (\textasciitilde60px, \textasciitilde840px, \textasciitilde656px, \textasciitilde160px) for future UI components.
+    \item \textbf{FR2.12:} The right sidebar shall have a fixed width of \textasciitilde480px, consistent with the left sidebar.
+    \item \textbf{FR2.13:} The right sidebar shall be divided into two primary vertical zones:
+        \begin{itemize}
+            \item An upper player info panel (\textasciitilde164px tall)
+            \item A lower leaderboard panel (\textasciitilde656px tall)
+        \end{itemize}
+    \item \textbf{FR2.14:} The player info panel shall display the current player's identifying information and any associated profile data relevant to the current session.
+    \item \textbf{FR2.15:} The leaderboard panel shall display a ranked list of scores from previous sessions, ordered highest to lowest. It shall be scrollable if entries exceed the visible panel (\texttt{overflow-y}).
+    \item \textbf{FR2.16:} Both panels in the right sidebar shall be visually distinct using consistent panel styling that matches the design language of the left sidebar's Game Rules Panel.
+    \item \textbf{FR2.17:} The right sidebar shall reserve a \textasciitilde60px margin-top and a \textasciitilde180px margin-bottom zone, aligning with the horizontal bands of the center play area.
+    \item \textbf{FR2.18:} The right sidebar content shall be static during active gameplay, only refreshing between game sessions.
+    \item \textbf{FR2.19:} The gameboard shall render all three panels in a single horizontal row with no gaps, flush against the inner edges of the 1520px outer container.
+    \item \textbf{FR2.20:} The center play area shall maintain a minimum of \textasciitilde8px padding between the HUD strip and the hole grid, with a visible inset or border separating the two zones.
+\end{itemize}
+
+\subsubsection*{Typography Specifications}
+\begin{itemize}
+    \item \textbf{FR2.21:} Game title ``WHACK-A-PROF'': \texttt{font-size: 48px}, \texttt{line-height: 56px}, \texttt{letter-spacing: 2px}, heading typeface, centered in top bar.
+    \item \textbf{FR2.23:} Game Rules label: \texttt{font-size: 20px}, \texttt{line-height: 24px}, \texttt{letter-spacing: 0.5px}, heading typeface bold.
+    \item \textbf{FR2.24:} HUD fields (timer, score, miss-count): \texttt{font-size: 24px}, \texttt{line-height: 28px}, \texttt{letter-spacing: 0.5px}, body typeface, left-aligned.
+    \item \textbf{FR2.25:} Game Rules body text: \texttt{font-size: 14px}, \texttt{line-height: 21px}, \texttt{letter-spacing: 0px}, Garamond Regular or Amaranth.
+    \item \textbf{FR2.26:} Leaderboard names/scores: \texttt{font-size: 16px}, \texttt{line-height: 22px}; rank numbers: \texttt{font-size: 14px}, muted style, centered.
+    \item \textbf{FR2.27:} Button labels: \texttt{font-size: 14px}, \texttt{line-height: 16px}, \texttt{letter-spacing: 1px}, uppercase, heading typeface, padding 8px/16px.
+    \item \textbf{FR2.28:} All text shall maintain a minimum contrast ratio of 4.5:1 against its background, in compliance with WCAG AA\@. See Appendix B.
+    
+    \subsubsection*{Note: Pixel to Points Conversion}
+    
+    All pixel values in this document assume a screen resolution of 96 DPI, standard 24-inch 1080p desktop monitor 
+    density of roughly 93 PPI, almost perfectly aligning with the software standard of 96 DPI. (the CSS/browser standard).
+    To convert to typographic points: $1\,\text{pt} = \frac{96}{72}\,\text{px} \approx 1.333\,\text{px}$,
+    or equivalently $1\,\text{px} = 0.75\,\text{pt}$.
+
+    \begin{center}
+    \begin{tabular}{rr}
+    \toprule
+    \textbf{Pixels (px)} & \textbf{Points (pt)} \\
+    \midrule
+    14px & 10.5pt \\
+    16px & 12pt \\
+    20px & 15pt \\
+    24px & 18pt \\
+    48px & 36pt \\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+
+\end{itemize}
+
+\subsection{FR3: Character Behavior}
+\begin{itemize}
+    \item \textbf{FR3.1:} The system shall spawn characters at randomized intervals from the gameboard holes.
+    \item \textbf{FR3.2:} Each character type shall have a defined point value, display duration, and unique visual design.
+    \item \textbf{FR3.3:} Characters shall retract into their hole if not whacked within their display duration.
+    \item \textbf{FR3.4:} The system shall include at least five distinct character types. Suggested roster:
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Character} & \textbf{Points} & \textbf{Speed} & \textbf{Notes} \\
+\midrule
+Tenured Professor  & +100 pts        & Slow           & Smug \\
+Adjunct Instructor & +50 pts         & Fast           & Nervous \\
+Department Chair   & +150 pts        & Very fast      & Rare \\
+Teaching Assistant & +25 pts         & Medium         & Common \\
+Registrar Staff    & +75 pts         & Medium         & Occasional immunity shield \\
+Dean               & +200 pts        & Extremely rare & $-50$ pts penalty if missed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+    \item \textbf{FR3.5:} The system shall include a penalty character (e.g., a friendly student or campus cat) that deducts points if whacked.
+\end{itemize}
+
+\subsection{FR4: Whacking Mechanics}
+\begin{itemize}
+    \item \textbf{FR4.1:} The system shall register a ``whack'' when the Player clicks or taps on a visible character.
+    \item \textbf{FR4.2:} A successfully whacked character shall display a hit animation (e.g., stars, sweat drops) and a score pop-up before disappearing.
+    \item \textbf{FR4.3:} The system shall play a distinct sound effect per character type upon a successful whack.
+    \item \textbf{FR4.4:} Clicking on an empty hole or the board background shall register no action and play no sound.
+    \item \textbf{FR4.5:} The cursor/pointer shall change to a mallet graphic while over the gameboard.
+\end{itemize}
+
+\subsection{FR5: Scoring}
+\begin{itemize}
+    \item \textbf{FR5.1:} The system shall add the character's point value to the Player's score upon a successful whack.
+    \item \textbf{FR5.2:} The system shall deduct points for whacking penalty characters, with the score flooring at zero.
+    \item \textbf{FR5.3:} The system shall track and display the highest score achieved in the current browser session as the ``Session High Score''.
+    \item \textbf{FR5.4:} The system shall store the all-time high score in the browser's local storage and display it on the Start Screen.
+\end{itemize}
+
+\subsection{FR6: Difficulty Scaling}
+\begin{itemize}
+    \item \textbf{FR6.1:} On Easy difficulty, characters shall appear more slowly, remain visible longer, and spawn less frequently.
+    \item \textbf{FR6.2:} On Hard difficulty, characters shall appear faster, remain visible for shorter durations, and multiple characters may be visible simultaneously.
+    \item \textbf{FR6.3:} The system shall gradually increase spawn speed and frequency over the course of a single round regardless of difficulty setting (``ramp-up'' behavior)\@.
+\end{itemize}
+
+\subsection{FR7: Round End}
+\begin{itemize}
+    \item \textbf{FR7.1:} When the timer reaches zero, the system shall cease all character spawning and display the Game Over screen.
+    \item \textbf{FR7.2:} The Game Over screen shall display the Player's final score, the session high score, a grade/rating based on performance, and options to Play Again or Return to Start.
+    \item \textbf{FR7.3:} If the Player achieves a new all-time high score, the system shall display a celebratory animation and update the stored high score.
+\end{itemize}
+
+% ============================================================
+\section{Non-Functional Requirements}
+
+\begin{itemize}
+    \item \textbf{NFR1: Input Responsiveness.} Whack events shall register within 50ms of a click or tap under normal browser conditions, to preserve arcade feel.
+    \item \textbf{NFR2: Frame Rate.} The game shall target a minimum of 30 frames per second on mid-range hardware to ensure smooth animations.
+    \item \textbf{NFR3: Asset Load Time.} All game assets shall load and the Start Screen shall be interactive within 3 seconds on a standard broadband connection.
+    \item \textbf{NFR4: Browser Compatibility.} The game shall function correctly in the current stable release of Chrome, Firefox, Safari, and Edge.
+    \item \textbf{NFR5: Accessibility.} The game shall include an option to disable audio. Text elements shall meet WCAG AA contrast requirements.
+    \item \textbf{NFR6: Privacy.} No personally identifiable information is collected. Local storage is used only for high score persistence and may be cleared by the Player at any time.
+\end{itemize}
+
+% ============================================================
+\section{Data Requirements}
+
+\subsection{DR1: Session State}
+\begin{itemize}
+    \item \textbf{DR1.1:} The system must track the current score, session high score, remaining time, active difficulty, and round-in-progress status.
+    \item \textbf{DR1.2:} The system must track the state of each gameboard hole (empty, character-visible, hit-animating).
+    \item \textbf{DR1.3:} The system must maintain a randomized spawn queue for the current round.
+\end{itemize}
+
+\subsection{DR2: Persistent Data}
+\begin{itemize}
+    \item \textbf{DR2.1:} The system must store the all-time high score in browser local storage across sessions.
+    \item \textbf{DR2.2:} The system must store the Player's preferred difficulty setting in browser local storage.
+\end{itemize}
+
+\subsection{DR3: Character Definitions}
+\begin{itemize}
+    \item \textbf{DR3.1:} Each character type must have a defined label, point value, display duration range (min/max ms), spawn weight, and asset references (sprite, sound).
+\end{itemize}
+
+% ============================================================
+\section{Constraints}
+
+\begin{itemize}
+    \item \textbf{CON1:} All game logic runs client-side in the browser. There is no backend server.
+    \item \textbf{CON2:} Local storage is limited to approximately 5 MB per origin; only lightweight data (scores, preferences) may be stored.
+    \item \textbf{CON3:} The game does not authenticate Players. Any individual with browser access can play and may clear stored scores.
+    \item \textbf{CON4:} Character depictions are fictional archetypes. No real faculty, staff, or students are depicted.
+    \item \textbf{CON5:} Mobile support depends on the device's touch event handling; precise tap targets may be constrained by screen size.
+\end{itemize}
+
+% ============================================================
+\section{Future Directions}
+
+\begin{itemize}
+    \item \textbf{FD1: Online Leaderboard.} A server-backed global leaderboard would let Players compare scores worldwide, requiring a lightweight backend and anti-cheat validation.
+    \item \textbf{FD2: Multiplayer Mode.} A head-to-head mode where two Players compete on the same board in real time, each claiming characters before the other.
+    \item \textbf{FD3: Character Unlocks.} Completing rounds at Hard difficulty or achieving score milestones could unlock bonus characters (e.g., Provost, IT Helpdesk, Dining Hall Staff).
+    \item \textbf{FD4: Campus Theming.} Selectable campus skins (lecture hall, quad, cafeteria) that change the gameboard's visual backdrop.
+    \item \textbf{FD5: Power-Ups.} Temporary items that appear on the board a grade curve (double points), a blue book (freeze timer), or a red pen (slow all characters).
+    \item \textbf{FD6: Accessible Input Mode.} An alternative keyboard-driven mode assigning keys to holes for Players who cannot use a mouse or touchscreen.
+\end{itemize}
+
+% ============================================================
+\appendix
+
+\section{Glossary}
+
+\begin{description}[leftmargin=2em, style=nextline]
+    \item[\textbf{A1 -- Round}] A single timed game session, starting at the countdown and ending when the timer reaches zero.
+    \item[\textbf{A2 -- Character}] A professor or staff archetype sprite that emerges from a gameboard hole and can be whacked for points.
+    \item[\textbf{A3 -- Hole}] One of the openings in the gameboard from which characters emerge.
+    \item[\textbf{A4 -- Whack}] A successful click or tap registered on a visible character.
+    \item[\textbf{A5 -- Spawn}] The act of a character appearing from a hole, initiated by the game engine at randomized intervals.
+    \item[\textbf{A6 -- Ramp-Up}] The gradual increase of character speed and spawn frequency as a round progresses.
+    \item[\textbf{A7 -- Session High Score}] The highest score achieved within the current browser session (not persisted).
+    \item[\textbf{A8 -- All-Time High Score}] The highest score ever recorded in the current browser's local storage.
+\end{description}
+
+\section{Links}
+
+\begin{itemize}
+    \item \textbf{L1:} Whack-a-Prof Requirements Document -- https://173.3.231.40/svn/whackaprof
+\end{itemize}
+
+\end{document}

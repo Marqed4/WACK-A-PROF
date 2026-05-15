@@ -1,0 +1,10 @@
+VSCode Needed...
+
+Step 1 Go to miktex.org
+Step 2 Click Download
+Step 3 run the installer
+Step 4 During setup, set missing packages to "Install on the fly"
+open 5 "whack_a_prof specifications document with view instructions" with VSCode
+Step 6 Ctrl + Shift + X in the extensions search Latex and download Latex Workshop
+Step 7 Once it's done, go back to VS Code and hit Ctrl + S or Ctrl + Shift + B on your .tex file
+Step 8 Check "whack_a_prof specifications document with view instructions for updated "whack_a_prof_latex.pdf"&amp"
