@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.5.8)  15 MAY 2026 09:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.5.8)  23 MAY 2026 14:21
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -471,6 +471,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [2]
+Overfull \hbox (9.24207pt too wide) in paragraph at lines 115--116
+[]\OT1/cmr/bx/n/12 FR2.1: \OT1/cmr/m/n/12 The game-board shall dis-play a grid of holes (min-i-mum 9, ar-ranged in a vertical/top-
+ []
+
 <imgs/Mariia's1.png, id=133, 513.92pt x 417.56pt>
 File: imgs/Mariia's1.png Graphic file (type png)
 <use imgs/Mariia's1.png>
@@ -481,7 +485,6 @@ File: imgs/Mariia's2.png Graphic file (type png)
 <use imgs/Mariia's2.png>
 Package pdftex.def Info: imgs/Mariia's2.png  used on input line 129.
 (pdftex.def)             Requested size: 375.80544pt x 305.34508pt.
-
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
@@ -566,7 +569,7 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  75i,12n,79p,1280b,740s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Derpe\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/Derpe/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/Derpe/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/Derpe/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Derpe/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Derpe/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Derpe/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Derpe/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti12.pfb><C:/Users/Derpe/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
-Output written on whack_a_prof_latex.pdf (9 pages, 213206 bytes).
+Output written on whack_a_prof_latex.pdf (9 pages, 213240 bytes).
 PDF statistics:
  218 PDF objects out of 1000 (max. 8388607)
  35 named destinations out of 1000 (max. 500000)

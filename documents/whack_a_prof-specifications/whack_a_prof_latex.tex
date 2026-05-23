@@ -112,7 +112,7 @@ The following are explicitly \textbf{out of scope} for the current version:
 
 \subsection{FR2: Gameboard}
 \begin{itemize}
-    \item \textbf{FR2.1:} The gameboard shall display a grid of holes (minimum 9, arranged in a 3$\times$3 layout) from which characters emerge.
+    \item \textbf{FR2.1:} The gameboard shall display a grid of holes (minimum 9, arranged in a vertical/top-down 3-2-3 layout) from which characters emerge. Please references the figure below.
     \item \textbf{FR2.2:} The system shall randomly select which hole a character pops up from, with no two characters occupying the same hole simultaneously.
     \item \textbf{FR2.3:} The system shall display a visible timer counting down from the round duration (default: 60 seconds).
     \item \textbf{FR2.4:} The system shall display the Player's current score prominently during play.
@@ -221,7 +221,7 @@ Dean               & +200 pts        & Extremely rare & $-50$ pts penalty if mis
 \subsection{FR4: Whacking Mechanics}
 \begin{itemize}
     \item \textbf{FR4.1:} The system shall register a ``whack'' when the Player clicks or taps on a visible character.
-    \item \textbf{FR4.2:} A successfully whacked character shall display a hit animation (e.g., stars, sweat drops) and a score pop-up before disappearing.
+    \item \textbf{FR4.2:} A successfully whacked character shall display an animation, inicator, or visual cue of the design themes choosing and a score pop-up before disappearing.
     \item \textbf{FR4.3:} The system shall play a distinct sound effect per character type upon a successful whack.
     \item \textbf{FR4.4:} Clicking on an empty hole or the board background shall register no action and play no sound.
     \item \textbf{FR4.5:} The cursor/pointer shall change to a mallet graphic while over the gameboard.
