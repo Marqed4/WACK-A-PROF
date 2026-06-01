@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack A Prof</title>
+
+    <!-- stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- WHACK-A-PROF page elements -->
+<body>
+    <!-- all viewable elements wrapped for sizing purposes -->
+    <div id="game_wrapper">
+        <!-- Introductory screen shows previous high score and a play button which replaces this element with the difficulty selection -->
+        <section id="start_screen">
+            <h1 class="game_title">WHACK A PROF</h1>
+            <p class="final_score_text">High Score: <span id="start_high_score">0</span></p>
+            <div class="button_group">
+                <button id="play_button" class="menu_button" onclick="showDifficulty()">Play</button>
+            </div>
+        </section>
+
+        <!-- Displays three difficulty options which control the starting speed of the game and replace this element with the game area once selected -->
+        <section id="difficulty_layer" class="hidden">
+            <h2 class="game_title">Select Difficulty</h2>
+            <div class="button_group">
+                <button class="menu_button diff_btn" onclick="startPreGame(1200, 1500)">Easy</button>
+                <button class="menu_button diff_btn" onclick="startPreGame(800, 900)">Normal</button>
+                <button class="menu_button diff_btn" onclick="startPreGame(450, 800)">Hard</button>
+            </div>
+        </section>
+
+        <!-- Encompasses the play are during a game -->
+        <section id="game_area" class="hidden">
+            <!-- Displays a 3-2-1 countdown at the beginning of a game -->
+            <div id="countdown_overlay" class="hidden">
+                <span id="countdown_text"></span>
+            </div>
+
+            <!-- Lefthand sidebar explaining what amount of points are earned or lost through game interaction -->
+            <aside id="left_sidebar">
+                <div class="blueprint_panel rules_panel">
+                    <h2>Game Rules</h2>
+                    <ul class="rules_list">
+                        <li><strong>Tenured:</strong> +100 pts</li>
+                        <li><strong>Adjunct:</strong> +50 pts</li>
+                        <li><strong>Dept. Chair:</strong> +150 pts</li>
+                        <li><strong>Staff:</strong> +75 pts</li>
+                        <li><strong>TA:</strong> +25 pts</li>
+                        <li><strong>Dean:</strong> +200 pts<br><em>(-50 pts if missed)</em></li>
+                        <li><strong>Cat 🚫:</strong> Penalty<br><em>(-50 pts if whacked)</em></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Includes elements pertaining to gameplay -->
+            <main id="center_play_area">
+                <!-- Displays the title at the top of the screen -->
+                <div class="blueprint_panel title_panel">
+                    <h1 class="main_game_title">WHACK-A-PROF</h1>
+                </div>
+
+                <!-- Second box down which includes time and scoring elements -->
+                <header class="blueprint_panel hud_panel" id="game_hud">
+                    <!-- Controls pause, resume, and reset functionality -->
+                    <div class="hud_controls">pause play restart</div>
+
+                    <!-- Reveals the remaining time until game over -->
+                    <div class="hud_time_container">
+                        <div class="hud_label">Time</div>
+                        <div class="hud_value_box" id="countdown">01:00</div>
+                    </div>
+
+                    <!-- Displays the current player's score -->
+                    <div class="hud_score_container">
+                        <div class="hud_label">Score</div>
+                        <div class="hud_value_box" id="current_score">0</div>
+                    </div>
+
+                    <!-- Displays all the targets the player has missed so far this game -->
+                    <div class="hud_missed_container">
+                        <div class="hud_label">#missed</div>
+                        <div class="hud_value_box" id="missed_count">0</div>
+                    </div>
+                </header>
+
+                <!-- Contains the gameboard with holes where targets appear for the player to attempt to hit in a 3x3 arrangement -->
+                <div class="blueprint_panel grid_panel" id="grid_perspective">
+                    <div id="grid_container">
+                        <div class="grid_row">
+                            <div class="hole" id="hole_0" onclick="whack(0)"></div>
+                            <div class="hole" id="hole_1" onclick="whack(1)"></div>
+                            <div class="hole" id="hole_2" onclick="whack(2)"></div>
+                        </div>
+                        <div class="grid_row">
+                            <div class="hole" id="hole_3" onclick="whack(3)"></div>
+                            <div class="hole" id="hole_4" onclick="whack(4)"></div>
+                            <div class="hole" id="hole_5" onclick="whack(5)"></div>
+                        </div>
+                        <div class="grid_row">
+                            <div class="hole" id="hole_6" onclick="whack(6)"></div>
+                            <div class="hole" id="hole_7" onclick="whack(7)"></div>
+                            <div class="hole" id="hole_8" onclick="whack(8)"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Includes leaderboard information -->
+            <aside id="right_sidebar">
+                <div class="blueprint_panel info_panel player_panel">
+                    <h2>Player Info</h2>
+                    <p>Player 1</p>
+                </div>
+                <div class="blueprint_panel info_panel leaderboard_panel">
+                    <h2>Leaderboard</h2>
+                    <ol class="leaderboard_list">
+                        <li>AAA - 500</li>
+                        <li>BBB - 400</li>
+                        <li>CCC - 300</li>
+                    </ol>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Replaces the game view with a game-over screen when time has run out, displaying the score achieved as well as the highest score saved -->
+        <section id="game_over_screen" class="hidden">
+            <h1 class="game_title">TIME'S UP!</h1>
+            <p class="final_score_text">Final Score: <span id="final_score">0</span></p>
+            <p class="final_score_text">High Score: <span id="end_high_score">0</span></p>
+            <p class="final_score_text">Missed: <span id="final_missed">0</span></p>
+            <button class="menu_button" onclick="location.reload()">Main Menu</button>
+        </section>
+    </div>
+
+    <!-- javascript file for WHACK-A-PROF game logic -->
+    <script src="game.js"></script>
+</body>
+</html>
+

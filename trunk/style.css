@@ -1,0 +1,311 @@
+/* =========================================
+   GLOBAL RESET & CANVAS
+   ========================================= */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #2c2c2c; 
+    font-family: Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* Fixed Dimensions (1520x1080) with dynamic scaling origin */
+#game_wrapper {
+    position: relative;
+    width: 1520px; 
+    height: 1080px;
+    background-color: #dcdcdc; 
+    overflow: hidden;
+    transform-origin: top center; 
+}
+
+#start_screen, #difficulty_layer, #game_over_screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================================
+   BLUEPRINT LAYOUT (480px + 560px + 480px)
+   ========================================= */
+#game_area {
+    display: flex;
+    flex-direction: row;
+    width: 1520px; 
+    height: 1080px;
+}
+
+.blueprint_panel {
+    background-color: #8c8c8c; 
+    border: 3px solid #444;
+    box-sizing: border-box;
+    color: black;
+}
+
+/* --- LEFT SIDEBAR --- */
+#left_sidebar {
+    width: 480px;
+    height: 1080px;
+    position: relative;
+}
+
+.rules_panel {
+    position: absolute;
+    top: 60px;
+    left: 60px;
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.rules_panel h2, .info_panel h2 {
+    text-align: center;
+    margin-top: 0;
+    border-bottom: 2px solid #444;
+    padding-bottom: 10px;
+    font-family: 'Courier New', Courier, monospace; 
+}
+
+.rules_list { font-size: 1.2rem; line-height: 1.8; padding-left: 20px; }
+
+/* --- CENTER PLAY AREA --- */
+#center_play_area {
+    width: 560px; 
+    height: 1080px;
+    padding-top: 60px; 
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.title_panel {
+    height: 164px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main_game_title {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 56px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.hud_panel {
+    height: 184px;
+    position: relative;
+    font-family: Garamond, Amaranth, serif;
+    border-bottom: none; 
+}
+
+.hud_controls { position: absolute; top: 15px; left: 15px; font-size: 16px; font-weight: bold;}
+
+.hud_time_container {
+    position: absolute; top: 15px; left: 50%;
+    transform: translateX(-50%); text-align: center;
+}
+
+.hud_score_container {
+    position: absolute; top: 95px; left: 50%;
+    transform: translateX(-50%); text-align: center;
+}
+
+.hud_missed_container { 
+    position: absolute; bottom: 15px; right: 15px; text-align: center; 
+}
+
+.hud_label { font-size: 22px; margin-bottom: 5px; font-weight: bold; }
+
+.hud_value_box {
+    background-color: #555;
+    padding: 8px 30px;
+    border-radius: 5px;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+    min-width: 100px;
+}
+
+/* --- GRID LAYOUT --- */
+.grid_panel {
+    height: 492px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+}
+
+#grid_container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+.grid_row {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+}
+
+/* --- RIGHT SIDEBAR --- */
+#right_sidebar {
+    width: 480px;
+    height: 1080px;
+    position: relative;
+}
+
+.info_panel {
+    position: absolute;
+    right: 60px; 
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.player_panel { top: 60px; }
+.leaderboard_panel { top: 220px; }
+.leaderboard_list { font-size: 1.4rem; line-height: 1.8; }
+
+/* =========================================
+   GAME MECHANICS & ANIMATIONS
+   ========================================= */
+.hole {
+    width: 120px; 
+    height: 120px; 
+    background-color: #4a4a4a;
+    border: 4px solid #333;
+    border-radius: 50%; 
+    cursor: pointer;
+    position: relative;
+    box-shadow: inset 0 10px 15px rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; 
+    overflow: visible; 
+}
+
+.hole.prof_active { 
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2), inset 0 10px 15px rgba(0,0,0,0.6); 
+}
+
+/* Character Sprite Settings (Resized from 100px to 130px) */
+.prof_img {
+    width: 130px;        
+    height: 130px;       
+    object-fit: contain; 
+    pointer-events: none; 
+    transform: translateY(20px); 
+    animation: popupImage 0.3s ease-out forwards;
+}
+
+/* Whack indicator effect */
+.hit_effect {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    pointer-events: none;
+    z-index: 10;
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+@keyframes popupImage {
+    0% { transform: translateY(80px) scale(0.5); opacity: 0; }
+    /* Adjusted to -55px to shift the larger image up appropriately */
+    100% { transform: translateY(-55px) scale(1.1); opacity: 1; }
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* =========================================
+   MENUS & BUTTONS
+   ========================================= */
+.game_title {
+    color: black;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 5rem;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.button_group { display: flex; gap: 20px; }
+
+.menu_button {
+    padding: 15px 50px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 12px;
+    border: 3px solid #444;
+    cursor: pointer;
+    background: #8c8c8c;
+    color: black;
+}
+
+.menu_button:hover {
+    background-color: #555;
+    color: white;
+    transform: scale(1.1);
+}
+
+.diff_btn { 
+    background-color: #8c8c8c; 
+    color: black; 
+}
+
+.final_score_text { 
+    font-size: 2rem; 
+    color: black; 
+    font-weight: bold;
+    margin-bottom: 20px; 
+}
+
+/* =========================================
+   COUNTDOWN OVERLAY
+   ========================================= */
+#countdown_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1520px;
+    height: 1080px;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#countdown_text {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15rem;
+    font-weight: bold;
+    color: #ff4757;
+    text-shadow: 5px 5px 0px #fff, -5px -5px 0px #fff;
+    animation: popIn 1s ease-in-out infinite;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    30% { transform: scale(1.2); opacity: 1; }
+    80% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
